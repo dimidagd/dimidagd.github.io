@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+const fmt = (d: Date) => d.toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
+const posts = (await getCollection("posts", (p) => !p.data.draft && p.data.series)).sort((a, b) => +a.data.date - +b.data.date);
+---
+<Base title="Thesis logbook">
+  <h1 class="t">Thesis logbook</h1>
+  <p class="meta">Notes from the PhD on tracking and estimation, in the order they were written.</p>
+  {posts.map((p) => <div class="it"><a href={`/posts/${p.id}/`}>{p.data.title}</a><small>{fmt(p.data.date)}{p.data.summary ? ` · ${p.data.summary}` : ""}</small></div>)}
+</Base>

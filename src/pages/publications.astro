@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { getCollection } from "astro:content";
+const pubs = (await getCollection("publications")).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Papers">
+  <h1 class="t">Papers</h1>
+  <p class="meta"><a href="https://scholar.google.com/citations?hl=en&user=29wM-aMAAAAJ">Google Scholar profile</a></p>
+  {pubs.map((p) => (
+    <div class="it pub">
+      <p><a href={p.data.pdf ?? (p.data.doi ? `https://doi.org/${p.data.doi}` : "#")}>{p.data.title}</a></p>
+      <p class="au">{p.data.authors.join(", ")}</p>
+      <small>{p.data.venue}, {p.data.date.getUTCFullYear()}</small>
+    </div>
+  ))}
+</Base>

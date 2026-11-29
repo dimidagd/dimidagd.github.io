@@ -1,15 +1,10 @@
 # IDEs
 .idea/
 
-# Hugo
-resources/
-public/
-jsconfig.json
-node_modules/
-.hugo_build.lock
-go.sam
-# MACos
-
+# macOS
 *.DS_Store
 
-static/cv/
+# Astro
+node_modules/
+dist/
+.astro/
