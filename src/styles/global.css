@@ -72,3 +72,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.1rem}
 .gallery figure{margin:0;min-width:0}.gallery img{width:100%;height:auto;display:block;border-radius:18px;background:var(--alt)}
 .gallery figcaption{color:var(--mute);font-size:.88rem;margin-top:.5rem}
+
+/* narrow screens: keep wide content inside the page */
+.rows .r > a{min-width:0}
+.prose table{display:block;width:max-content;max-width:100%;overflow-x:auto}
+.prose p>code,.prose li>code{overflow-wrap:anywhere}.prose a{overflow-wrap:anywhere}
+@media (max-width:600px){
+  .rows .r{flex-direction:column;gap:.2rem}.rows .r span{white-space:normal}
+  .prose .katex{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding-block:.15em}
+}

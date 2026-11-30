@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
 const pubs = (await getCollection("publications")).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Papers">
+<Base title="Papers" description="Publications by Dimitrios Dagdilelis on maritime navigation, sensor fusion, cyber-resilience and perception.">
   <h1 class="t">Papers</h1>
   <p class="meta"><a href="https://scholar.google.com/citations?hl=en&user=29wM-aMAAAAJ">Google Scholar profile</a></p>
   {pubs.map((p) => (
