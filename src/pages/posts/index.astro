@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 const fmt = (d: Date) => d.toLocaleDateString("en", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 const posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="Writing">
+<Base title="Writing" description="Essays and notes by Dimitrios Dagdilelis on maritime autonomy, sensor fusion, tracking and estimation.">
   <h1 class="t">Writing</h1>
   <p class="meta">Essays and notes on <span class="tag">#maritime-autonomy</span>, newest first.</p>
   {posts.map((p) => <div class="it"><a href={`/posts/${p.id}/`}>{p.data.title}</a><small>{fmt(p.data.date)}{p.data.summary ? ` · ${p.data.summary}` : ""}</small></div>)}
