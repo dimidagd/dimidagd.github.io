@@ -1,8 +1,8 @@
 ---
 title: "State space"
 summary: "Planar vessel state vectors in Cartesian and polar form."
-date: 2026-01-20
-tags: ["Tracking","State space","Thesis logbook"]
+date: 2020-03-20
+tags: ["Tracking", "State space", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

@@ -1,8 +1,8 @@
 ---
 title: "Thesis logbook archive"
 summary: "Archived thesis logbook."
-date: 2026-01-06
-tags: ["Tracking"]
+date: 2020-03-09
+tags: ["Tracking", "maritime-autonomy"]
 draft: false
 ---
 These notes were first published as part of a thesis logbook. This archive keeps the original notation, figures, and structure close to the source markdown.

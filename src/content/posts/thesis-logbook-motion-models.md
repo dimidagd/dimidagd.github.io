@@ -1,8 +1,8 @@
 ---
 title: "Motion models"
 summary: "Note on Constant Turn Rate and Velocity (CTRV) dynamics and the discrete vessel motion model used for tracking."
-date: 2026-01-27
-tags: ["Tracking","Motion models","Thesis logbook"]
+date: 2020-03-20
+tags: ["Tracking", "Motion models", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

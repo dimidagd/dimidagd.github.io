@@ -1,11 +1,79 @@
 ---
 import Base from "../layouts/Base.astro";
+
+// Work history, carried over from the old Hugo home page "Experience" block.
+const jobs = [
+  {
+    title: "Senior AI/MLOps Engineer",
+    org: "Danish Defence",
+    place: "Copenhagen, Denmark",
+    when: "Jan 2024 – present",
+    points: [
+      "Built strong baselines and reproducible evaluation pipelines aligned with current SOTA practice for deep learning model development.",
+      "Designed and deployed a high throughput computer vision stack covering image classification, instance level retrieval, and 3D scene parsing using modern transformer based and metric learning architectures.",
+      "Developed model introspection and attribution tools to verify behavior, detect failure modes, and validate predictions under real world conditions.",
+      "Implemented a production grade visual search system for large scale image retrieval over indexed multimodal datasets using dense and hybrid embeddings.",
+      "Created automated labeling and active learning loops that reduced manual annotation load and increased data efficiency across training cycles.",
+      "Built robustness and data quality diagnostics to measure distribution shift, detect data drift, and track reliability of deployed models in continuous operation.",
+      "Established concrete governance standards for experiment tracking, reproducibility, and model documentation, and led technical sessions to ensure alignment with contemporary research practice.",
+    ],
+  },
+  {
+    title: "AI R&D Engineer",
+    org: "ShippingLab",
+    url: "https://shippinglab.dk/",
+    place: "Copenhagen",
+    when: "Jun 2020 – Dec 2024",
+    points: [
+      'Led the development of the perception stack of the first autonomous ferry in Denmark, delivering a production-grade situational awareness system (<a href="https://youtu.be/-U8SjiTo37w">a look inside</a>, <a href="https://www.youtube.com/watch?v=3ldAIurDOso">demo video</a>).',
+      'Designed a multimodal ML fusion engine, enabling 3D scene understanding and target tracking, combining radar, LiDAR, and multi-view camera data (<a href="https://www.youtube.com/watch?v=8h_lvCD6gCU">preview</a>).',
+      'Scaled data operations through automated and semi-automated annotation pipelines, dataset versioning, and visual data exploration tools (<a href="https://youtu.be/TZas_vM9sgI">preview</a>).',
+      "Partnered with downstream product owners to triage failure modes, collect targeted in-field and synthetic data, deploying iterative model improvements.",
+      "Worked extensively with 3D perception and geometric reasoning tasks, enabling 3D object detection, tracking, and surrounding environment segmentation.",
+    ],
+  },
+  {
+    title: "Visiting AI Engineer",
+    org: "SeaAI",
+    url: "https://sea.ai/",
+    place: "Vienna",
+    when: "Oct 2022 – Nov 2022",
+    points: [
+      'Extended an existing 2D detection pipeline into a 3D object detection system for maritime navigation (<a href="https://www.youtube.com/watch?v=6uVaoD86Oic&t=1s">preview</a>).',
+      "Curated large datasets and built visualization tools to accelerate model iteration and evaluation.",
+      "Collaborated effectively in hybrid remote/on-site settings, aligning research milestones with product delivery.",
+    ],
+  },
+  {
+    title: "PhD",
+    org: "Technical University of Denmark (DTU)",
+    place: "Copenhagen, Denmark",
+    when: "Jun 2020 – Jan 2024",
+    points: [
+      "Research focused on multimodal data fusion, deep learning, and 3D computer vision.",
+      'Thesis available <a href="https://orbit.dtu.dk/files/388731705/Thesis_2_.pdf">here</a>.',
+    ],
+  },
+];
 ---
 <Base title="Resume">
   <h1 class="t">Resume</h1>
   <section class="blk">
     <h2 class="k">Summary</h2>
     <p>AI/ML engineer with a PhD in multi-modal data fusion. I help organizations and teams navigate AI transformation by delivering high-value data products backed by real, scalable AI.</p>
+  </section>
+  <section class="blk">
+    <h2 class="k">Experience</h2>
+    {jobs.map((j) => (
+      <div class="job">
+        <div class="job-head">
+          <strong>{j.title}</strong>
+          <span class="when">{j.when}</span>
+        </div>
+        <small>{j.url ? <a href={j.url}>{j.org}</a> : j.org} · {j.place}</small>
+        <ul>{j.points.map((p) => <li set:html={p} />)}</ul>
+      </div>
+    ))}
   </section>
   <section class="blk">
     <h2 class="k">Education</h2>
@@ -17,5 +85,5 @@ import Base from "../layouts/Base.astro";
     <h2 class="k">Interests</h2>
     <p>Multimodal AI, computer vision and LLMs, MLOps, scalable AI.</p>
   </section>
-  <p>Full work history: <a href="https://www.linkedin.com/in/dimidagd/">LinkedIn</a>. Publications: <a href="/publications/">Papers</a>.</p>
+  <p>Publications: <a href="/publications/">Papers</a>. Profile: <a href="https://www.linkedin.com/in/dimidagd/">LinkedIn</a>.</p>
 </Base>

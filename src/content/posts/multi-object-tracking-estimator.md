@@ -2,7 +2,7 @@
 title: "Multi Object Tracking framework diagnostics"
 summary: "The useful question in multi-object tracking is not whether the tracker draws a smooth path. It is whether the estimator stays consistent as measurements become partial, noisy, or uneven. This article reads one default run through the diagnostics exported by the filter."
 date: 2026-03-15
-tags: ["Tracking","Estimation","Sensor Fusion","Maritime","Kalman Filter"]
+tags: ["Tracking", "Estimation", "Sensor Fusion", "Maritime", "Kalman Filter", "maritime-autonomy"]
 draft: false
 ---
 A tracker can keep a clean trajectory on screen and still drift into a bad estimate. The plots exported by the estimator are useful because they show when that drift starts, which state is weakening, and whether the filter is still honest about its own uncertainty.

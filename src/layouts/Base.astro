@@ -2,9 +2,8 @@
 import "katex/dist/katex.min.css";
 import "../styles/global.css";
 const { title, description = "ML/AI engineer. I make machines observe the world.", wide = false } = Astro.props;
-const raw = Astro.url.pathname;
-const path = raw.startsWith("/posts/thesis-logbook") ? "/logbook/" : raw;
-const nav = [["/posts/", "Writing"], ["/logbook/", "Thesis logbook"], ["/publications/", "Papers"], ["/resume/", "Resume"]];
+const path = Astro.url.pathname;
+const nav = [["/posts/", "Writing"], ["/publications/", "Papers"], ["/photography/", "Photography"], ["/resume/", "Resume"]];
 const full = title ? `${title} | Dimitrios Dagdilelis` : "Dimitrios Dagdilelis";
 ---
 <html lang="en">

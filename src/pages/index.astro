@@ -1,11 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import { getCollection } from "astro:content";
-const fmt = (d: Date) => d.toLocaleDateString("en", { month: "short", year: "numeric" });
+const fmt = (d: Date) => d.toLocaleDateString("en", { timeZone: "UTC", month: "short", year: "numeric" });
 const posts = (await getCollection("posts", (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const essays = posts.filter((p) => !p.data.series);
+const essays = posts;
 const [feature, ...rest] = essays;
-const logbook = posts.filter((p) => p.data.series).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const pubs = (await getCollection("publications")).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
 ---
 <Base wide>
@@ -31,32 +30,18 @@ const pubs = (await getCollection("publications")).sort((a, b) => +b.data.date -
     <div class="wrap">
       <h2 class="sec">More writing.</h2>
       <div class="grid">
-        {rest.slice(0, 4).map((p) => (
+        {rest.slice(0, 6).map((p) => (
           <a class="card" href={`/posts/${p.id}/`}>
             <span><span class="t">{p.data.title}</span>{p.data.summary && <span class="s">{p.data.summary}</span>}</span>
             <small>{fmt(p.data.date)}</small>
           </a>
         ))}
       </div>
+      <p style="margin-top:1.5rem"><a href="/posts/">All writing</a></p>
     </div>
   </section>
 
   <section class="band">
-    <div class="wrap">
-      <h2 class="sec">From the thesis logbook.</h2>
-      <div class="grid">
-        {logbook.map((p) => (
-          <a class="card" href={`/posts/${p.id}/`}>
-            <span><span class="t">{p.data.title}</span>{p.data.summary && <span class="s">{p.data.summary}</span>}</span>
-            <small>{fmt(p.data.date)}</small>
-          </a>
-        ))}
-      </div>
-      <p style="margin-top:1.5rem"><a href="/logbook/">Read the full logbook</a></p>
-    </div>
-  </section>
-
-  <section class="band alt">
     <div class="wrap">
       <h2 class="sec">Papers.</h2>
       <div class="rows">

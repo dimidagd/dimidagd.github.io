@@ -1,8 +1,8 @@
 ---
 title: "Kalman and extended Kalman filtering"
 summary: "Note on Kalman filtering assumptions, EKF linearization, and simulated tracking performance."
-date: 2026-02-17
-tags: ["Tracking","Kalman Filter","Thesis logbook"]
+date: 2020-03-24
+tags: ["Tracking", "Kalman Filter", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

@@ -1,8 +1,8 @@
 ---
 title: "Coordinate systems"
 summary: "Notes on geodetic, ENU, ECEF, body, seakeeping, and tracking coordinate systems."
-date: 2026-01-13
-tags: ["Tracking","Coordinate systems","Thesis logbook"]
+date: 2020-02-19
+tags: ["Tracking", "Coordinate systems", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

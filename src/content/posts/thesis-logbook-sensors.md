@@ -1,8 +1,8 @@
 ---
 title: "Sensors"
 summary: "Notes on radar, GPS, AIS, and camera observation models for maritime tracking."
-date: 2026-02-03
-tags: ["Tracking","Sensors","Thesis logbook"]
+date: 2020-03-20
+tags: ["Tracking", "Sensors", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

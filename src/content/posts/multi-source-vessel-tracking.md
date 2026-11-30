@@ -2,7 +2,7 @@
 title: "Multi-Source Vessel Tracking Is the Practical Baseline"
 summary: "A plain-language argument for multi-source vessel tracking, connected to the design choices behind the sensor-fusion project."
 date: 2026-03-09
-tags: ["Maritime","Sensor Fusion","Tracking","AIS","Software Architecture"]
+tags: ["Maritime", "Sensor Fusion", "Tracking", "AIS", "Software Architecture", "maritime-autonomy"]
 draft: false
 ---
 [`sensor-fusion`](https://github.com/dimidagd/sensor-fusion) started as a software project: ingest AIS messages, maintain track state, expose the result through an API, and display it on a map. The work quickly moved past UI and message plumbing. It led to a more basic question: what kind of vessel picture is actually trustworthy?

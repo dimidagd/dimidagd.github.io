@@ -61,3 +61,14 @@ section.blk{margin-bottom:2.5rem}h2.k{font-size:.85rem;font-weight:600;color:var
 footer{background:var(--alt);color:var(--mute);font-size:.8rem;padding-block:1.6rem;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}footer a{color:var(--mute)}footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
 
+
+/* resume experience */
+.job{padding:1.1rem 0;border-top:1px solid var(--line)}.job:last-child{border-bottom:1px solid var(--line)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;font-size:1.15rem;letter-spacing:-.015em}
+.job .when{color:var(--mute);font-size:.9rem;white-space:nowrap}.job small{display:block;color:var(--mute);margin-top:.1rem}
+.job ul{margin:.6rem 0 0;padding-left:1.2rem;color:var(--fg);font-size:.98rem}.job li{margin:.25rem 0}
+
+/* photography */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.1rem}
+.gallery figure{margin:0;min-width:0}.gallery img{width:100%;height:auto;display:block;border-radius:18px;background:var(--alt)}
+.gallery figcaption{color:var(--mute);font-size:.88rem;margin-top:.5rem}

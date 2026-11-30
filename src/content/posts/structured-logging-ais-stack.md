@@ -1,8 +1,8 @@
 ---
-title: "Using strucuted logging in an application stack"
+title: "Using structured logging in an application stack"
 summary: "How the sensor-fusion services emit consistent JSON logs across the API, producer, and worker, and why that matters operationally."
 date: 2026-01-26
-tags: ["Logging","Observability","AIS","Sensor Fusion","Software Architecture"]
+tags: ["Logging", "Observability", "AIS", "Sensor Fusion", "Software Architecture", "maritime-autonomy"]
 draft: false
 ---
 Structured logging matters in this stack because AIS ingestion and track processing run across separate services, each with its own failure modes, timing issues, and throughput constraints. Plain text logs make it harder to trace a message across those boundaries. Stable event names and machine-readable fields make it practical to inspect rates, isolate bad payloads, correlate failures, and understand what the system did during restarts or degraded periods.

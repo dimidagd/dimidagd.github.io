@@ -1,8 +1,8 @@
 ---
 title: "Particle filtering"
 summary: "Sequential Monte Carlo, importance sampling, degeneracy, and resampling."
-date: 2026-03-03
-tags: ["Tracking","Particle Filter","Thesis logbook"]
+date: 2020-03-03
+tags: ["Tracking", "Particle Filter", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

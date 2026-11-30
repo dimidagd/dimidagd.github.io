@@ -1,8 +1,8 @@
 ---
 title: "Simulation structure"
 summary: "Archived note on the single-target and multi-target simulation setup used to test EKF, PF, and PDA."
-date: 2026-01-30
-tags: ["Tracking","Simulation","Thesis logbook"]
+date: 2020-03-25
+tags: ["Tracking", "Simulation", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---

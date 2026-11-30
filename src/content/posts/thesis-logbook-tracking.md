@@ -1,8 +1,8 @@
 ---
 title: "Tracking"
 summary: "Archived note defining tracking, state variables, and the difference between observations and raw sensor data."
-date: 2026-02-24
-tags: ["Tracking","Thesis logbook"]
+date: 2020-03-20
+tags: ["Tracking", "Thesis logbook", "maritime-autonomy"]
 series: "Thesis logbook"
 draft: false
 ---
