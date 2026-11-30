@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+
+const photos = [
+  { src: "/photography/image-2.jpeg", caption: "Wild horse, Chile, February 2026." },
+  { src: "/photography/image-3.jpeg", caption: "Dog meets horse, Chile, February 2026." },
+  { src: "/photography/image-1.jpg", caption: "Wild dog, canyon, Chile, February 2026." },
+];
+---
+<Base title="Photography">
+  <h1 class="t">Photography</h1>
+  <p class="meta">Photo essays, albums, and selected images.</p>
+  <div class="gallery">
+    {photos.map((p) => (
+      <figure>
+        <img src={p.src} alt={p.caption} width="720" height="1280" loading="lazy" />
+        <figcaption>{p.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</Base>
