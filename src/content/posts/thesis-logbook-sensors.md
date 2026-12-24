@@ -1,5 +1,7 @@
 ---
 title: "Sensors"
+seoTitle: "Radar, GPS, AIS and Camera Observation Models"
+description: "Observation models for maritime target tracking: how radar, GPS, AIS and camera measurements relate to the target state, with noise assumptions."
 summary: "Notes on radar, GPS, AIS, and camera observation models for maritime tracking."
 date: 2020-03-20
 tags: ["Tracking", "Sensors", "Thesis logbook", "maritime-autonomy"]

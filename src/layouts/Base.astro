@@ -1,12 +1,17 @@
 ---
 import "katex/dist/katex.min.css";
 import "../styles/global.css";
+import { imageMetadata } from "astro/assets/utils";
+import { readFile } from "node:fs/promises";
 const SITE_NAME = "Dimitrios Dagdilelis";
 const GA_ID = "G-S553SQRQSL";
 const {
   title,
   description = "Dimitrios Dagdilelis, ML/AI engineer with a PhD in multi-modal data fusion. Writing on maritime autonomy, sensor fusion and tracking.",
+  seoTitle = title,
+  schema,
   image = "/avatar.jpg",
+  imageAlt = image === "/avatar.jpg" ? "Portrait of Dimitrios Dagdilelis" : title,
   published,
   tags = [],
   noindex = false,
@@ -14,13 +19,17 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+const imageSize = await imageMetadata(await readFile(`./public${image}`), image);
 const home = new URL("/", Astro.site).href;
 const person = {
   "@type": "Person",
+  "@id": `${home}#person`,
   name: SITE_NAME,
   url: home,
   image: new URL("/avatar.jpg", Astro.site).href,
   jobTitle: "ML/AI Engineer",
+  alumniOf: ["Technical University of Denmark", "Aristotle University of Thessaloniki"].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+  knowsAbout: ["Sensor fusion", "Multi-object tracking", "Computer vision", "Maritime autonomy", "MLOps"],
   sameAs: [
     "https://github.com/dimidagd",
     "https://www.linkedin.com/in/dimidagd/",
@@ -40,11 +49,21 @@ const jsonLd = published
       author: person,
     }
   : Astro.url.pathname === "/"
-    ? { "@context": "https://schema.org", ...person }
-    : null;
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", name: SITE_NAME, url: home },
+          { "@type": "ProfilePage", url: home, mainEntity: person },
+        ],
+      }
+    : schema
+      ? { "@context": "https://schema.org", ...schema }
+      : null;
 const path = Astro.url.pathname;
 const nav = [["/posts/", "Writing"], ["/publications/", "Papers"], ["/photography/", "Photography"], ["/resume/", "Resume"]];
-const full = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+// Leave the name off when it would push the title past what search results show.
+const withName = seoTitle ? `${seoTitle} | ${SITE_NAME}` : `${SITE_NAME} | AI/ML Engineer, Sensor Fusion`;
+const full = seoTitle && withName.length > 65 ? seoTitle : withName;
 ---
 <html lang="en">
 <head>
@@ -60,6 +79,9 @@ const full = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={imageUrl} />
+  <meta property="og:image:width" content={String(imageSize.width)} />
+  <meta property="og:image:height" content={String(imageSize.height)} />
+  <meta property="og:image:alt" content={imageAlt} />
   <meta property="og:locale" content="en_US" />
   {published && <meta property="article:published_time" content={published.toISOString()} />}
   <meta name="twitter:card" content={image === "/avatar.jpg" ? "summary" : "summary_large_image"} />

@@ -10,7 +10,7 @@ const pubs = (await getCollection("publications")).sort((a, b) => +b.data.date -
 <Base wide>
   <section class="band dark">
     <div class="wrap">
-      <p class="eyebrow">About</p>
+      <p class="eyebrow">Dimitrios Dagdilelis</p>
       <h1 class="sec">I make machines observe the world.</h1>
       <p class="big"><strong>AI/ML engineer with a PhD in multi-modal data fusion.</strong> I help teams build production-ready AI systems and tell real advances from overhyped claims. Interests: multimodal AI, computer vision and LLMs, MLOps, scalable AI.</p>
     </div>
@@ -46,7 +46,7 @@ const pubs = (await getCollection("publications")).sort((a, b) => +b.data.date -
       <h2 class="sec">Papers.</h2>
       <div class="rows">
         {pubs.map((p) => (
-          <div class="r"><a href={p.data.pdf ?? "/publications/"}>{p.data.title}</a><span>{p.data.venue.split(",")[0]}, {p.data.date.getUTCFullYear()}</span></div>
+          <div class="r"><a href={`/publications/${p.id}/`}>{p.data.title}</a><span>{p.data.venue.split(",")[0]}, {p.data.date.getUTCFullYear()}</span></div>
         ))}
       </div>
       <p style="margin-top:1.5rem"><a href="/publications/">All papers</a></p>

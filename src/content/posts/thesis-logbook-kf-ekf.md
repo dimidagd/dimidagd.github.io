@@ -1,5 +1,7 @@
 ---
 title: "Kalman and extended Kalman filtering"
+seoTitle: "Kalman Filter and EKF for Target Tracking (CTRV)"
+description: "Kalman filter assumptions, why tracking needs the extended Kalman filter, EKF linearization of the CTRV model, and simulated tracking performance."
 summary: "Note on Kalman filtering assumptions, EKF linearization, and simulated tracking performance."
 date: 2020-03-24
 tags: ["Tracking", "Kalman Filter", "Thesis logbook", "maritime-autonomy"]
@@ -97,7 +99,7 @@ $$
 ![Gaussian PDF propagation through a nonlinear model and taylor-approximation.](/thesis/EKF_lineariation_error.png)
 
 <!---
-| ![space-1.jpg](/thesis/EKF_lineariation_error.png) |
+| ![Gaussian PDF propagated through a nonlinear model, compared with its Taylor approximation](/thesis/EKF_lineariation_error.png) |
 |:--:|
 | *Space*
 -->

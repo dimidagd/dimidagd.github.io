@@ -4,6 +4,7 @@ authors: ["Dimitrios Dagdilelis","Panagiotis Grigoriadis","Roberto Galeazzi"]
 date: 2024-12-01
 venue: "Under review"
 pdf: "/uploads/article.pdf"
+description: "A cross-attention transformer that fuses cameras and other sensors into a bird's-eye view for marine perception, robust to sensor-calibration errors."
 summary: "Using transformers to deep fuse sparse LiDAR and dense multispectral camera modalities for 3D Perception. A demo while sailing in North Denmark."
 ---
 

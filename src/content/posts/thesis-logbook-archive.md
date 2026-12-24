@@ -1,5 +1,7 @@
 ---
 title: "Thesis logbook archive"
+seoTitle: "Vessel Tracking Notes: Thesis Logbook"
+description: "Index of thesis notes on vessel tracking: coordinate systems, motion and sensor models, Kalman and particle filtering, and simulations."
 summary: "Archived thesis logbook."
 date: 2020-03-09
 tags: ["Tracking", "maritime-autonomy"]

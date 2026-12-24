@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+export async function getStaticPaths() {
+  const pubs = await getCollection("publications");
+  return pubs.map((pub) => ({ params: { slug: pub.id }, props: { pub } }));
+}
+const { pub } = Astro.props;
+const { title, authors, venue, date, doi, pdf, description } = pub.data;
+const { Content } = await render(pub);
+const link = pdf ?? (doi && `https://doi.org/${doi}`);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  "@type": "ScholarlyArticle",
+  headline: title,
+  name: title,
+  description,
+  url,
+  mainEntityOfPage: url,
+  datePublished: String(date.getUTCFullYear()),
+  author: authors.map((name) => ({
+    "@type": "Person",
+    name,
+    ...(name === "Dimitrios Dagdilelis" && { url: new URL("/", Astro.site).href }),
+  })),
+  ...(doi && { sameAs: `https://doi.org/${doi}`, identifier: { "@type": "PropertyValue", propertyID: "DOI", value: doi } }),
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <article>
+    <h1 class="t">{title}</h1>
+    <p class="meta">{authors.join(", ")}<br />{venue}, {date.getUTCFullYear()}</p>
+    <div class="prose">
+      <h2>Abstract</h2>
+      <Content />
+    </div>
+    <p>{link && <a class="btn" href={link}>Read the paper</a>}<a class="more" href="/publications/">All papers</a></p>
+    {doi && <p class="meta">DOI: <a href={`https://doi.org/${doi}`}>{doi}</a></p>}
+  </article>
+</Base>

@@ -1,5 +1,7 @@
 ---
 title: "Simulation structure"
+seoTitle: "Simulating Multi-Target Tracking with EKF, PF and PDA"
+description: "A simulation that compares EKF and particle filter tracking for single and crossing targets, using probabilistic data association (PDA)."
 summary: "Archived note on the single-target and multi-target simulation setup used to test EKF, PF, and PDA."
 date: 2020-03-25
 tags: ["Tracking", "Simulation", "Thesis logbook", "maritime-autonomy"]
@@ -53,5 +55,4 @@ The goal again is in the update state, to associate measurements with different 
 * Blue scatter 'x' points  correspond to the history of noisy radar measurements sensed from all the available targets.
 * Dashed lines correspond to the Particle Filtered x-y state estimate evolution over time. PDA is correctly associating the measurements to the measurement origin.
 
-![2d top-view of multiple tracked targets crossing](/thesis/2dViewPDA.gif)
 ![2d top-view of multiple tracked targets crossing](/thesis/3dView_real_dataEKFandPF.gif)

@@ -5,6 +5,7 @@ date: 2022-12-01
 venue: "IFAC 2022"
 doi: "10.1016/j.ifacol.2022.10.438"
 pdf: "https://doi.org/10.1016/j.ifacol.2022.10.438"
+description: "Estimating a vessel's position and heading without GNSS, by matching radar observations of beacons, landmarks, coastlines and buoys to sea charts."
 summary: "The paper discusses the increasing unreliability of navigation satellite systems due to jamming or spoofing techniques, and proposes a computerized framework for estimating a vessel's position and heading using traditional methods such as radar and sea chart information, including the observed location of beacons, landmarks, coastlines, and buoys, demonstrating convincing accuracy in both position and heading estimation."
 ---
 

@@ -5,6 +5,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import rehypeSeo from "./src/rehype-seo.mjs";
 
 // URLs the old Hugo site served, mapped to their new pages.
 const logbook = {
@@ -30,7 +31,11 @@ const indexableRedirects = {
         const path = join(root, file);
         const html = await readFile(path, "utf8");
         if (!html.startsWith("<!doctype html><title>Redirecting to:")) continue;
-        await writeFile(path, html.replace('<meta name="robots" content="noindex">', ""));
+        const fixed = html
+          .replace('<meta name="robots" content="noindex">', "")
+          // Point straight at the final URL, which ends in a slash.
+          .replace(/(\/posts\/[\w-]+)(?=["<])/g, "$1/");
+        await writeFile(path, fixed);
       }
     },
   },
@@ -45,10 +50,10 @@ export default defineConfig({
     "/logbook": "/posts/",
     "/cv": "/resume/",
     "/publication": "/publications/",
-    ...Object.fromEntries(publications.map((p) => [`/publication/${p}`, "/publications/"])),
+    ...Object.fromEntries(publications.map((p) => [`/publication/${p}`, `/publications/${p}/`])),
     ...Object.fromEntries(
       Object.entries(logbook).map(([from, to]) => [`/thesis/logbook${from && `/${from}`}`, `/posts/thesis-logbook-${to}/`]),
     ),
   },
-  markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] },
+  markdown: { remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, rehypeSeo] },
 });
