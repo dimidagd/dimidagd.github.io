@@ -6,13 +6,24 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
+// Related posts: same series first, then most shared tags, then newest.
+const others = (await getCollection("posts", (p) => !p.data.draft)).filter((p) => p.id !== post.id);
+const score = (p) =>
+  (post.data.series && p.data.series === post.data.series ? 10 : 0) +
+  p.data.tags.filter((t) => t !== "maritime-autonomy" && post.data.tags.includes(t)).length;
+const related = others.sort((a, b) => score(b) - score(a) || +b.data.date - +a.data.date).slice(0, 3);
 const { Content } = await render(post);
 const date = post.data.date.toLocaleDateString("en", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
 ---
-<Base title={post.data.title} description={post.data.summary} image={post.data.image} published={post.data.date} tags={post.data.tags}>
+<Base title={post.data.title} seoTitle={post.data.seoTitle} description={post.data.description ?? post.data.summary} image={post.data.image} published={post.data.date} tags={post.data.tags}>
   <article>
     <h1 class="t">{post.data.title}</h1>
     <div class="meta">{date}{post.data.tags.map((t) => <span class="tag">#{t}</span>)}</div>
     <div class="prose"><Content /></div>
   </article>
+  <aside class="related">
+    <h2 class="k">Related writing</h2>
+    {related.map((p) => <div class="it"><a href={`/posts/${p.id}/`}>{p.data.title}</a>{p.data.summary && <small>{p.data.summary}</small>}</div>)}
+    {post.data.series === "Thesis logbook" && <p><a href="/posts/thesis-logbook-archive/">All thesis logbook notes</a></p>}
+  </aside>
 </Base>

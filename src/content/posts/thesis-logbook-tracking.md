@@ -1,5 +1,7 @@
 ---
 title: "Tracking"
+seoTitle: "What Is Target Tracking? States and Measurements"
+description: "What target tracking means: estimating a target's current state from noisy measurements such as position, range, bearing and range rate."
 summary: "Archived note defining tracking, state variables, and the difference between observations and raw sensor data."
 date: 2020-03-20
 tags: ["Tracking", "Thesis logbook", "maritime-autonomy"]

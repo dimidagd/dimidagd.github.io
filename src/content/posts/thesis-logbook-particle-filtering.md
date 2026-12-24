@@ -1,5 +1,7 @@
 ---
 title: "Particle filtering"
+seoTitle: "Particle Filtering: Importance Sampling and Resampling"
+description: "Notes on particle filters: Monte Carlo integration, importance sampling, the degeneracy problem, resampling, and an outline of the algorithm."
 summary: "Sequential Monte Carlo, importance sampling, degeneracy, and resampling."
 date: 2020-03-03
 tags: ["Tracking", "Particle Filter", "Thesis logbook", "maritime-autonomy"]

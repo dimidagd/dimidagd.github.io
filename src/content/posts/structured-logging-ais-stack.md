@@ -1,5 +1,6 @@
 ---
 title: "Using structured logging in an application stack"
+seoTitle: "Structured Logging with structlog in an AIS Stack"
 summary: "How the sensor-fusion services emit consistent JSON logs across the API, producer, and worker, and why that matters operationally."
 date: 2026-01-26
 tags: ["Logging", "Observability", "AIS", "Sensor Fusion", "Software Architecture", "maritime-autonomy"]

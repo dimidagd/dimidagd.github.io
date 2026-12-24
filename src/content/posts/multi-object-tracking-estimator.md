@@ -1,5 +1,7 @@
 ---
 title: "Multi Object Tracking framework diagnostics"
+seoTitle: "Multi-Object Tracking Diagnostics: Reading NIS and NEES"
+description: "How to check whether a multi-object tracker is consistent, using NIS, NEES and covariance plots from one AIS vessel tracking run."
 summary: "The useful question in multi-object tracking is not whether the tracker draws a smooth path. It is whether the estimator stays consistent as measurements become partial, noisy, or uneven. This article reads one default run through the diagnostics exported by the filter."
 date: 2026-03-15
 tags: ["Tracking", "Estimation", "Sensor Fusion", "Maritime", "Kalman Filter", "maritime-autonomy"]

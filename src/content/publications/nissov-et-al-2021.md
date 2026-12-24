@@ -5,6 +5,7 @@ date: 2022-12-01
 venue: "European Control Conference 2022"
 doi: "10.23919/ECC54610.2021.9654972"
 pdf: "https://doi.org/10.23919/ECC54610.2021.9654972"
+description: "Using structural analysis to detect and isolate faulty or manipulated navigation data on marine vessels, whether from cyber-attack or instrument failure."
 summary: "This paper presents a method for ensuring maritime navigation safety by using behavior analysis and structural analysis of information flow to detect and isolate incorrect navigation data, potentially caused by cyber-attacks or instrument malfunctions, in marine vessels, emphasizing the importance of adhering to International Maritime Organization standards and the potential integration of computer vision to enhance navigation resilience, especially in coastal waters."
 ---
 

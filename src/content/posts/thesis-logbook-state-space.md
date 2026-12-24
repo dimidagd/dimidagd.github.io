@@ -1,5 +1,7 @@
 ---
 title: "State space"
+seoTitle: "State-Space Vectors for Vessel Tracking"
+description: "State vectors for tracking a vessel on a plane, in Cartesian and polar velocity form, with position, speed, heading and turn rate."
 summary: "Planar vessel state vectors in Cartesian and polar form."
 date: 2020-03-20
 tags: ["Tracking", "State space", "Thesis logbook", "maritime-autonomy"]

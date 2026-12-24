@@ -1,5 +1,6 @@
 ---
 title: "The navigation problem sensor fusion has to solve"
+description: "Ships carry more sensors than ever, yet crews still face fragmented and spoofable data. The maritime navigation problem that sensor fusion has to solve."
 summary: "Maritime navigation now depends on too many systems, too much fragmented information, and too little tolerance for bad data. This post defines the problem that sensor fusion has to solve."
 date: 2026-03-15
 tags: ["Maritime", "Sensor Fusion", "Cybersecurity", "Situational Awareness", "Autonomous Shipping", "maritime-autonomy"]

@@ -5,6 +5,7 @@ date: 2024-01-01
 venue: "Journal of Physics: Conference Series, Volume 2867, 2024 International Maritime and Port Technology and Development Conference, and the 6th International Conference on Maritime Autonomous Surface Ships"
 doi: "10.1088/1742-6596/2867/1/012035"
 pdf: "https://doi.org/10.1088/1742-6596/2867/1/012035"
+description: "System architecture, regulatory framework and lessons learned from GreenHopper, the first Danish zero-emission ferry built to test autonomous navigation."
 summary: "This paper discusses the development of GreenHopper, Denmark's first zero-emission autonomous ferry, focusing on its system architecture, compliance with IMO regulatory frameworks, and the lessons learned from its deployment in Limfjorden."
 ---
 

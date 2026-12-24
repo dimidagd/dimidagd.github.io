@@ -1,5 +1,6 @@
 ---
 title: "Tracking as an estimation problem"
+seoTitle: "Target Tracking as a State Estimation Problem"
 summary: "Notes on state estimation, the limits of raw measurements, and the role of the estimator."
 date: 2020-03-20
 tags: ["Estimation", "Thesis logbook", "maritime-autonomy"]

@@ -1,5 +1,7 @@
 ---
 title: "Coordinate systems"
+seoTitle: "Coordinate Systems for Vessel Tracking: ECEF, ENU, Body"
+description: "Geodetic, ECEF, ENU, body, seakeeping and tracking coordinate systems for ships, with the transformations between them."
 summary: "Notes on geodetic, ENU, ECEF, body, seakeeping, and tracking coordinate systems."
 date: 2020-02-19
 tags: ["Tracking", "Coordinate systems", "Thesis logbook", "maritime-autonomy"]
