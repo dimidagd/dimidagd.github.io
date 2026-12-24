@@ -1,3 +1,6 @@
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import remarkMath from "remark-math";
@@ -15,9 +18,27 @@ const publications = [
   "dagdilelis-et-al-ocean-eng-2022", "nissov-et-al-2021",
 ];
 
+// Astro marks static redirect pages noindex, which conflicts with the redirect
+// for search engines. Drop the tag so old URLs pass on to their new pages.
+const indexableRedirects = {
+  name: "indexable-redirects",
+  hooks: {
+    "astro:build:done": async ({ dir }) => {
+      const root = fileURLToPath(dir);
+      for (const file of await readdir(root, { recursive: true })) {
+        if (!file.endsWith(".html")) continue;
+        const path = join(root, file);
+        const html = await readFile(path, "utf8");
+        if (!html.startsWith("<!doctype html><title>Redirecting to:")) continue;
+        await writeFile(path, html.replace('<meta name="robots" content="noindex">', ""));
+      }
+    },
+  },
+};
+
 export default defineConfig({
   site: "https://dimidagd.github.io",
-  integrations: [sitemap()],
+  integrations: [sitemap(), indexableRedirects],
   redirects: {
     "/post": "/posts/",
     "/post/[...slug]": "/posts/[...slug]",
