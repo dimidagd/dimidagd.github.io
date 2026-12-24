@@ -197,7 +197,7 @@ $$
 x \\
 y \\
 z
-\end{bmatrix}\_{\text{{t}}} = R_{z}(\frac{\pi}{2}-\psi)
+\end{bmatrix}_{\text{{t}}} = R_{z}(\frac{\pi}{2}-\psi)
 \begin{bmatrix}
 E \\
 N \\

@@ -104,3 +104,12 @@ test("the sitemap lists every page and nothing else, and robots.txt links to it"
   assert.ok(robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`));
   assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/m);
 });
+
+test("formulas render, with subscripts instead of literal underscores", () => {
+  for (const { url, html } of pages) {
+    assert.doesNotMatch(html, /katex-error/, `${url} has a formula that fails to render`);
+    for (const [, tex] of html.matchAll(/<annotation encoding="application\/x-tex">([\s\S]*?)<\/annotation>/g)) {
+      assert.doesNotMatch(tex, /\\_/, `${url} has an escaped underscore in: ${decode(tex)}`);
+    }
+  }
+});

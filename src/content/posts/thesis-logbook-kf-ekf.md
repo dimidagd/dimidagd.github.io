@@ -12,12 +12,12 @@ draft: false
 
 ## Modeling Assumptions
 
-* System's state evolution $\mathbf{x}\_{k+1} = f(\mathbf{x}\_k,u_k) + w_{\textit{x}}$ is linear and driven by
+* System's state evolution $\mathbf{x}_{k+1} = f(\mathbf{x}_k,u_k) + w_{\textit{x}}$ is linear and driven by
   * Known input $u_k$
   * Additive process noise $w_{\textit{x}}$ which is assumed to be a zero-mean, white and uncorrelated with known covariance matrix $Q(k)$
 * The measurements $ z_k = h(x_k,u_k) + w_z $  are linear function of the state vector and the input vector with
   * Additive zero-mean white noise with known covariance $R(k)$
-* The ***initial state*** vector is a random variable with known mean $\mathbf{x}\_0$ and covariance $P_0$ (initial uncertainty)
+* The ***initial state*** vector is a random variable with known mean $\mathbf{x}_0$ and covariance $P_0$ (initial uncertainty)
 
 ![Block diagram of a discrete Kalman filtering algorithm](/thesis/KF2.png)
 
