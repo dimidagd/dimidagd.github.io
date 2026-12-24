@@ -126,10 +126,10 @@ An alternative method to using the aforementioned GPS model is to leverage the f
 $$
 \begin{bmatrix}
 \phi\\ \lambda
-\end{bmatrix}\_{\text{target}}=
+\end{bmatrix}_{\text{target}}=
 \begin{bmatrix}
 \phi_{0}\\ \lambda_{0}
-\end{bmatrix}\_{\text{own-ship}} + \begin{bmatrix}
+\end{bmatrix}_{\text{own-ship}} + \begin{bmatrix}
 \delta\phi \\ \delta\lambda
 \end{bmatrix} + w_{\textit{AIS}}
 $$

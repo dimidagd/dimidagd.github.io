@@ -182,7 +182,7 @@ A general problem of a SIS particle filter is that the particle distribution bec
 
 
 $$
-\hat{N}\_{\text{eff}} = \frac{1}{\sum_{i=1}^{N}(w_k^i)^2}
+\hat{N}_{\text{eff}} = \frac{1}{\sum_{i=1}^{N}(w_k^i)^2}
 $$
 
 
@@ -236,11 +236,11 @@ The PF algorithm thus summarises to:
 
 1. Initialise the filter by drawing particles according to an initial belief $p(\mathbf{x}_0)$
 
-  > Usually  $p(\mathbf{x}\_0)$ is Gaussian with known moments, or a uniform distribution around the initial estimate  $\mathbf{x}_{0}$.
+  > Usually  $p(\mathbf{x}_0)$ is Gaussian with known moments, or a uniform distribution around the initial estimate  $\mathbf{x}_{0}$.
 
 2. Update the particle set weights according to a the likelihood of the new measurement.
 
-   >This step requires pointwise evaluation of the likelihood-function $p(\mathbf{z}\_k | \mathbf{x}\_k)$ which depends on the stochastic properties, of the *measurement model*.
+   >This step requires pointwise evaluation of the likelihood-function $p(\mathbf{z}_k | \mathbf{x}_k)$ which depends on the stochastic properties, of the *measurement model*.
 
    >Example:
    For the radar sensor, the likelihood function is the *multivariate gaussian*:
