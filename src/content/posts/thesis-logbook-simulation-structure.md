@@ -55,4 +55,5 @@ The goal again is in the update state, to associate measurements with different 
 * Blue scatter 'x' points  correspond to the history of noisy radar measurements sensed from all the available targets.
 * Dashed lines correspond to the Particle Filtered x-y state estimate evolution over time. PDA is correctly associating the measurements to the measurement origin.
 
-![2d top-view of multiple tracked targets crossing](/thesis/3dView_real_dataEKFandPF.gif)
+![2d top-view of multiple tracked targets crossing](/thesis/2dViewPDA.gif)
+![Top view of targets tracked by fusing recorded radar and AIS data](/thesis/3dView_real_dataEKFandPF.gif)
